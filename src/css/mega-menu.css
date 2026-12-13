@@ -53,3 +53,27 @@
  #header .bema-mega-tile-img {width:36px;height:36px;flex-basis:36px}
 }
 @media(max-width:991px){#header .bema-mega-shell {display:none!important}}
+
+/* Mega v3: actual imported root groups; match original desktop tiles */
+@media(min-width:992px){
+#header .bema-mega-tiles {grid-template-columns:repeat(var(--bema-mega-cols,3),minmax(0,1fr));gap:8px}
+#header .bema-mega-panel .bema-mega-tile {min-height:64px;padding:12px!important;font-size:15px;line-height:1.25}
+#header .bema-mega-tile-img {width:40px;height:40px;flex-basis:40px}
+#header .bema-mega-rail-name {flex:1;min-width:0}
+#header .bema-mega-rail-extras {margin-top:12px;padding:12px 14px;border-top:1px solid var(--bema-pet-150)}
+#header .bema-mega-rail-extras a {font-size:15px;font-weight:560}
+#header .bema-mega-product {padding:12px!important}
+#header .bema-mega-product img {width:160px;height:160px;max-width:100%;margin:0 auto 12px}
+#header .bema-mega-sector-grid {grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+#header .bema-mega-sector-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#header .bema-mega-panel .bema-mega-sector-tile {position:relative;display:block;aspect-ratio:16/10;overflow:hidden;padding:0!important;margin:0!important;background:var(--bema-pet-700);border-radius:20px;color:#fff!important;text-decoration:none!important;white-space:normal!important}
+#header .bema-mega-sector-tile img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;margin:0;transition:transform .6s}
+#header .bema-mega-sector-tile:hover img {transform:scale(1.05)}
+#header .bema-mega-sector-tile::after {content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(13 16 20 / 78%),transparent 75%);pointer-events:none}
+#header .bema-mega-sector-title {position:absolute;inset:auto 16px 16px;z-index:1;font:700 17px/1.1 var(--bema-font)}
+#header .bema-mega-sector-arrow {position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgb(13 16 20 / 50%);color:white;font-size:20px}
+#header .bema-mega-sector-shortcuts {display:grid;gap:12px}
+#header .bema-mega-sector-shortcuts > a {display:block;margin:0!important;padding:0;white-space:normal!important;font:500 15px/1.4 var(--bema-font)}
+}
+@media(min-width:992px) and (max-width:1199px){#header .bema-mega-tiles {grid-template-columns:repeat(min(2,var(--bema-mega-cols,3)),minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#header .bema-mega-sector-tile img {transition:none!important}}
