@@ -150,3 +150,9 @@
     align-self: center;
   }
 }
+
+/* Standalone brand artwork. Asset paths relative to dist/bema.min.css. */
+#header { --bema-logo-art: url("../assets/bema-logo-light-background.svg"); }
+.in-index #header { --bema-logo-art: url("../assets/bema-logo-dark-background.svg"); }
+#header .site-name img { content:var(--bema-logo-art); width:120px!important; height:auto!important; aspect-ratio:1940 / 523; object-fit:contain; filter:none!important; }
+@media(max-width:991px) { #header .site-name img { width:110px!important; max-height:30px; } }
