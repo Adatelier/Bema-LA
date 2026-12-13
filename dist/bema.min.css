@@ -574,3 +574,16 @@ body.in-index .bema-bestseller-controls button {flex:none;}
 .bema-advice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .bema-advice a.bema-btn{display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none!important}
 @media(max-width:767px){.bema-advice-hero,.bema-advice-grid,.bema-advice-contact{grid-template-columns:1fr;gap:24px}.bema-advice .bema-advice-row{grid-template-columns:48px minmax(0,1fr);gap:10px 16px}.bema-advice-row-meta{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}.bema-advice-plate{height:168px}.bema-advice-copy{padding:16px}.bema-advice-meta>div{padding:8px}}
+
+/* Poradna typography — same shared BEMA type scale as the rest of the storefront. */
+#content .bema-advice{font-family:var(--bema-font,Arial,sans-serif)!important;font-size:var(--bema-body,16px);font-weight:400;font-stretch:100%;line-height:1.55}
+#content .bema-advice :is(h1,h2,h3,h4,p,a,button,strong,span,div,label){font-family:inherit}
+#content .bema-advice h1,#content .bema-advice h2,#content .bema-advice h3,#content .bema-advice h4{font-family:var(--bema-font,Arial,sans-serif)!important;text-transform:none}
+#content .bema-advice h1{font-size:var(--bema-display-l);font-weight:800;font-stretch:125%;letter-spacing:-.025em;line-height:1.04}
+#content .bema-advice h2{font-size:var(--bema-h2);font-weight:720;font-stretch:115%;letter-spacing:-.018em;line-height:1.1}
+#content .bema-advice h3{font-size:var(--bema-h3);font-weight:680;font-stretch:110%;letter-spacing:-.012em;line-height:1.18}
+#content .bema-advice .bema-advice-row h3{font-size:var(--bema-h4);font-weight:640;font-stretch:106%;letter-spacing:-.006em;line-height:1.25}
+#content .bema-advice p{font-family:var(--bema-font,Arial,sans-serif)!important;font-weight:400;font-stretch:100%;line-height:1.55}
+#content .bema-advice .bema-advice-hero p{font-size:clamp(17px,1.35vw,20px)}
+#content .bema-advice .bema-advice-meta small,#content .bema-advice .bema-advice-meta strong,#content .bema-advice .bema-advice-count,#content .bema-advice .bema-advice-row-meta,#content .bema-advice .bema-advice-row-meta *{font-family:var(--bema-font-mono,monospace)!important;font-stretch:100%}
+#content .bema-advice .bema-advice-cta h2,#content .bema-advice .bema-advice-cta p{color:#fff}
