@@ -97,3 +97,12 @@
  .type-detail #product-detail-form .add-to-cart {gap:8px}
  .type-detail #product-detail-form .add-to-cart-button,.type-detail #product-detail-form .btn-cart {padding-inline:16px!important}
 }
+
+/* Standalone brand artwork. Asset paths relative to dist/bema.min.css. */
+#header { --bema-logo-art: url("../assets/bema-logo-light-background.svg"); }
+.in-index #header { --bema-logo-art: url("../assets/bema-logo-dark-background.svg"); }
+#header .site-name img { content:var(--bema-logo-art); width:120px!important; height:auto!important; aspect-ratio:1940 / 523; object-fit:contain; filter:none!important; }
+@media(max-width:991px) { #header .site-name img { width:110px!important; max-height:30px; } }
+
+/* The footer is always dark, independent of the page header. */
+#footer .bema-footer-brand .bema-footer-logo img, #footer .site-name img { content:url("../assets/bema-logo-dark-background.svg"); width:140px!important; height:auto!important; aspect-ratio:1940 / 523; object-fit:contain; filter:none!important; }
