@@ -106,3 +106,11 @@
 
 /* The footer is always dark, independent of the page header. */
 #footer .bema-footer-brand .bema-footer-logo img, #footer .site-name img { content:url("../assets/bema-logo-dark-background.svg"); width:140px!important; height:auto!important; aspect-ratio:1940 / 523; object-fit:contain; filter:none!important; }
+
+/* Migrated homepage: preserve native product markup, override Classic row widths. */
+body.in-index .bema-bestseller-track {display:flex!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden;gap:var(--bema-grid-gap,16px);scroll-snap-type:x mandatory;touch-action:pan-x pan-y;}
+body.in-index .bema-bestseller-track > .product {flex:0 0 clamp(240px,76vw,320px)!important;width:clamp(240px,76vw,320px)!important;max-width:none!important;min-width:0!important;float:none!important;margin:0!important;padding:0!important;scroll-snap-align:start;}
+body.in-index .bema-bestseller-track .p {overflow:hidden;}
+body.in-index .bema-bestseller-track .p-code {position:static!important;}
+body.in-index .bema-bestseller-controls button {flex:none;}
+@media(min-width:992px){body.in-index .bema-bestseller-track > .product {flex-basis:clamp(270px,23vw,340px)!important;width:clamp(270px,23vw,340px)!important;}}
