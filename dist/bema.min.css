@@ -114,3 +114,182 @@ body.in-index .bema-bestseller-track .p {overflow:hidden;}
 body.in-index .bema-bestseller-track .p-code {position:static!important;}
 body.in-index .bema-bestseller-controls button {flex:none;}
 @media(min-width:992px){body.in-index .bema-bestseller-track > .product {flex-basis:clamp(270px,23vw,340px)!important;width:clamp(270px,23vw,340px)!important;}}
+
+
+/* BEMA desktop mega menu — preserve Classic expansion and all category URLs. */
+@media (min-width: 992px) {
+  #header > .navigation-wrapper { position: relative; }
+  #header #navigation,
+  #header #navigation .navigation-in,
+  #header #navigation .navigation-in > .menu-level-1,
+  #header #navigation .navigation-in > .menu-level-1 > li {
+    position: static;
+  }
+  #header #navigation:has(.menu-level-1 > li.exp),
+  #header #navigation .navigation-in:has(.menu-level-1 > li.exp),
+  #header #navigation .menu-level-1:has(> li.exp) {
+    overflow: visible;
+  }
+  #header #navigation .navigation-in > .menu-level-1 > li.exp > a {
+    color: var(--bema-header-fg);
+    box-shadow: inset 0 -3px var(--bema-primary);
+  }
+  #header #navigation .navigation-in > .menu-level-1 > li > .menu-level-2 {
+    box-sizing: border-box;
+    position: absolute;
+    inset: 100% var(--bema-gutter) auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(20px, 2.5vw, 36px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    background: var(--bema-white);
+    color: var(--bema-ink);
+    border: 1px solid var(--bema-border);
+    border-radius: 0 0 var(--bema-radius-lg) var(--bema-radius-lg);
+    box-shadow: 0 20px 48px rgb(13 16 20 / 16%);
+    max-height: min(65vh, 620px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    z-index: 20;
+    list-style: none;
+  }
+  #header #navigation .navigation-in > .menu-level-1 > li.exp > .menu-level-2 {
+    display: grid !important;
+  }
+  #header #navigation .menu-level-2 > li,
+  #header .menu-helper .menu-level-2 > li {
+    box-sizing: border-box;
+    float: none;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 14px;
+    background: var(--bema-white);
+    border: 1px solid var(--bema-pet-150);
+    border-radius: var(--bema-radius-md);
+    list-style: none;
+    text-align: left;
+  }
+  #header #navigation .menu-level-2 > li:has(> a img),
+  #header .menu-helper .menu-level-2 > li:has(> a img) {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: start;
+  }
+  #header #navigation .menu-level-2 > li > div,
+  #header .menu-helper .menu-level-2 > li > div {
+    min-width: 0;
+    width: auto;
+    float: none;
+    padding: 0;
+    margin: 0;
+  }
+  #header #navigation .menu-level-2 > li > a:has(img),
+  #header .menu-helper .menu-level-2 > li > a:has(img) {
+    display: grid;
+    place-items: center;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 64px;
+    height: 72px;
+    max-width: none;
+    margin: 0;
+    padding: 5px;
+    float: none;
+    background: var(--bema-pet-50);
+    border-radius: var(--bema-radius-sm);
+  }
+  #header #navigation .menu-level-2 > li > a:has(img) img,
+  #header .menu-helper .menu-level-2 > li > a:has(img) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 62px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  #header #navigation .menu-level-2 > li > a:not(:has(img)),
+  #header #navigation .menu-level-2 > li > div > a,
+  #header .menu-helper .menu-level-2 > li > a:not(:has(img)),
+  #header .menu-helper .menu-level-2 > li > div > a {
+    display: block;
+    padding: 0;
+    margin: 0;
+    font-family: var(--bema-font);
+    font-size: 15px;
+    font-weight: 680;
+    line-height: 1.3;
+    text-transform: none;
+    white-space: normal;
+    color: var(--bema-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  #header #navigation .menu-level-2 .menu-level-3,
+  #header .menu-helper .menu-level-2 .menu-level-3 {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  #header #navigation .menu-level-2 .menu-level-3 > li,
+  #header .menu-helper .menu-level-2 .menu-level-3 > li {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  #header #navigation .menu-level-2 .menu-level-3 > li::after,
+  #header .menu-helper .menu-level-2 .menu-level-3 > li::after {
+    content: none;
+  }
+  #header #navigation .menu-level-2 .menu-level-3 a,
+  #header .menu-helper .menu-level-2 .menu-level-3 a {
+    display: block;
+    padding: 5px 0;
+    margin: 0;
+    font-family: var(--bema-font);
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.4;
+    white-space: normal;
+    text-transform: none;
+    text-decoration: none;
+    color: var(--bema-pet-600);
+  }
+  #header #navigation .menu-level-2 a:hover,
+  #header #navigation .menu-level-2 a:focus-visible,
+  #header .menu-helper .menu-level-2 a:hover,
+  #header .menu-helper .menu-level-2 a:focus-visible {
+    color: var(--bema-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #header #navigation .menu-level-2 > li:hover,
+  #header #navigation .menu-level-2 > li:focus-within {
+    border-color: var(--bema-pet-300);
+    background-color: var(--bema-pet-25);
+  }
+  #header #navigation .menu-level-2 > li > .menu-level-3 {
+    grid-column: 2;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #header #navigation .navigation-in > .menu-level-1 > li > .menu-level-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
