@@ -1,0 +1,21 @@
+
+/* ProductCard title block — shared BEMA type system, native purchase controls */
+.type-category #products .p.bema-card-technical{container-type:inline-size;border-radius:20px;transition:border-color .24s,box-shadow .24s}
+.type-category #products .p.bema-card-technical:hover{border-color:var(--bema-pet-300);box-shadow:var(--bema-shadow-md)}
+.type-category #products .bema-card-technical .p-in-in{gap:4px}
+.type-category #products .bema-card-technical .name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--bema-font)!important;font-size:16px;font-weight:620;font-stretch:104%;line-height:1.3;min-height:2.6em}
+.type-category #products .bema-card-technical .p-code{font-family:var(--bema-font-mono)!important;font-size:12px;font-weight:400;color:var(--bema-pet-500)}
+.type-category #products .bema-card-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--bema-pet-150);border-radius:8px;overflow:hidden;background:var(--bema-pet-150);margin:8px 0 4px;padding:0;width:100%;text-align:left}
+.type-category #products .bema-card-spec{min-width:0;background:#fff;padding:6px 8px}
+.type-category #products .bema-card-spec dt{font:400 11px/1.2 var(--bema-font);color:var(--bema-pet-500);margin:0;padding:0}
+.type-category #products .bema-card-spec dd{font:400 12px/1.3 var(--bema-font-mono);color:var(--bema-ink);margin:4px 0 0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container(min-width:304px){.type-category #products .bema-card-specs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.type-category #products .bema-card-technical .availability{font-family:var(--bema-font);font-size:13px;font-weight:500;line-height:1.4}
+.type-category #products .bema-card-technical .price-final strong{font-family:var(--bema-font-mono)!important;font-size:clamp(17px,1.55vw,23px);font-weight:500}
+.type-category #products .bema-card-technical .bema-cmp-card-toggle{position:absolute;top:15px;right:15px;margin:0;width:32px;height:32px;padding:0;border:1px solid var(--bema-pet-200);border-radius:50%;background:rgb(255 255 255 / 90%);z-index:3;box-shadow:none}
+.type-category #products .bema-card-technical .bema-cmp-card-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.type-category #products .bema-card-technical .bema-cmp-card-toggle[aria-pressed=true]{background:var(--bema-ink);color:#fff;border-color:var(--bema-ink)}
+.type-category #products .bema-card-technical .bema-cmp-card-toggle svg{width:16px;height:16px}
+@media(hover:hover) and (pointer:fine){.type-category #products .bema-card-technical .bema-cmp-card-toggle:not([aria-pressed=true]){opacity:0;transform:translateX(4px);transition:opacity .16s,transform .16s}.type-category #products .bema-card-technical:hover .bema-cmp-card-toggle,.type-category #products .bema-card-technical:focus-within .bema-cmp-card-toggle{opacity:1;transform:none}}
+.type-category #products.bema-filter-list .bema-card-technical .bema-cmp-card-toggle{position:static;opacity:1;transform:none;margin:8px;align-self:start}
+@media(max-width:599px){.type-category #products .bema-card-technical .name{font-size:14px}.type-category #products .bema-card-spec{padding:5px}.type-category #products .bema-card-spec dd{font-size:11px}}
