@@ -186,3 +186,6 @@
 #footer .bema-newsletter-field label:has(+ input),#footer .bema-newsletter-field label[for] { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media(min-width:1024px) { #footer .bema-newsletter { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; } }
 @media(max-width:599px) { #footer .bema-newsletter-form .bema-newsletter-field,#footer .bema-newsletter-form .bema-newsletter-action { flex:1 0 100%; } }
+
+/* The footer is always dark, independent of the page header. */
+#footer .bema-footer-brand .bema-footer-logo img, #footer .site-name img { content:url("../assets/bema-logo-dark-background.svg"); width:140px!important; height:auto!important; aspect-ratio:1940 / 523; object-fit:contain; filter:none!important; }
