@@ -293,3 +293,59 @@ body.in-index .bema-bestseller-controls button {flex:none;}
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* MegaSortiment v2 — desktop native dropdown shell, mockup 3:6:3 */
+@media(min-width:992px){
+ #header .navigation-wrapper:has(.bema-mega-native.exp) {isolation:isolate}
+ #header .navigation-wrapper:has(.bema-mega-native.exp)::after {content:"";position:absolute;top:100%;left:50%;width:100vw;height:100dvh;transform:translateX(-50%);background:rgb(13 16 20 / 40%);backdrop-filter:blur(2px);pointer-events:none;z-index:19}
+ #header #navigation .navigation-in > .menu-level-1 > li.bema-mega-native > .menu-level-2.bema-mega-panel {box-sizing:border-box;left:50%;right:auto;width:min(100vw,1440px);max-width:100vw;transform:translateX(-50%);padding:0!important;margin:0!important;border:1px solid var(--bema-pet-150);border-top:0;border-radius:0 0 20px 20px;background:rgb(248 250 251 / 98%);box-shadow:0 20px 48px rgb(13 16 20 / 16%);max-height:calc(100dvh - 140px);overflow:auto;overscroll-behavior:contain;z-index:21;}
+ #header #navigation .navigation-in > .menu-level-1 > li.bema-mega-native.exp > .menu-level-2.bema-mega-panel {display:block!important}
+ #header #navigation .bema-mega-panel > li:not(.bema-mega-shell) {display:none!important}
+ #header #navigation .bema-mega-panel > li.bema-mega-shell {display:block!important;float:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ #header .bema-mega-shell::before,#header .bema-mega-shell::after {display:none!important}
+ #header .bema-mega-grid {max-width:1312px;margin:0 auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:clamp(20px,2.4vw,32px);padding:32px clamp(20px,3vw,40px) 28px;text-align:left;align-items:start;color:var(--bema-ink);font-family:var(--bema-font)}
+ #header .bema-mega-grid > * {min-width:0}
+ #header .bema-mega-label {display:block;margin:0 0 12px;color:var(--bema-pet-600);font:500 12px/1.4 var(--bema-font-mono);text-transform:uppercase;letter-spacing:.045em}
+ #header .bema-mega-rail {display:grid;gap:2px;align-content:start}
+ #header .bema-mega-panel .bema-mega-rail a {position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px!important;margin:0!important;white-space:normal!important;text-transform:none!important;color:var(--bema-ink)!important;font:600 15px/1.3 var(--bema-font);border-radius:12px;border:0;background:transparent;text-decoration:none!important}
+ #header .bema-mega-panel .bema-mega-rail a:hover,#header .bema-mega-panel .bema-mega-rail a[aria-current=true] {background:#fff;box-shadow:var(--bema-shadow-xs)}
+ #header .bema-mega-rail a[aria-current=true]::before {content:"";position:absolute;left:4px;top:50%;transform:translateY(-50%);width:2px;height:20px;border-radius:2px;background:var(--bema-primary)}
+ #header .bema-mega-rail svg {width:22px;height:22px;flex:0 0 22px;color:var(--bema-pet-600)}
+ #header .bema-mega-rail a[aria-current=true] svg {color:var(--bema-ink)}
+ #header .bema-mega-rail .bema-mega-chevron {margin-left:auto;width:15px;height:15px;flex:0 0 15px}
+ #header .bema-mega-titlebar {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+ #header .bema-mega-titlebar h2 {margin:0;color:var(--bema-ink);font:650 22px/1.2 var(--bema-font);text-transform:none;letter-spacing:-.01em}
+ #header .bema-mega-panel .bema-mega-all {display:inline-block;padding:0!important;margin:0!important;color:var(--bema-ink);font:560 14px/1.4 var(--bema-font);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+ #header .bema-mega-tiles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #header .bema-mega-panel .bema-mega-tile {display:flex;align-items:center;gap:10px;min-height:72px;margin:0!important;padding:10px 12px!important;border:1px solid var(--bema-pet-150);border-radius:16px;background:#fff;color:var(--bema-ink);font:600 15px/1.3 var(--bema-font);text-decoration:none!important;white-space:normal!important;text-transform:none!important;box-sizing:border-box}
+ #header .bema-mega-panel .bema-mega-tile:hover {border-color:var(--bema-pet-300);box-shadow:var(--bema-shadow-xs);color:var(--bema-primary)}
+ #header .bema-mega-tile-img {width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--bema-pet-50);display:grid;place-items:center;overflow:hidden}
+ #header .bema-mega-tile-img img {width:100%;height:100%;max-width:none;object-fit:contain;mix-blend-mode:multiply;margin:0}
+ #header .bema-mega-tile-img svg {width:24px;height:24px;color:var(--bema-pet-600)}
+ #header .bema-mega-subrow {display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--bema-pet-150)}
+ #header .bema-mega-subrow:first-child {margin-top:20px;border-top:1px solid var(--bema-pet-150)}
+ #header .bema-mega-subrow > span {color:var(--bema-pet-600);font:550 12px/1.4 var(--bema-font);overflow-wrap:anywhere}
+ #header .bema-mega-subrow > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ #header .bema-mega-panel .bema-mega-subrow a {display:block;padding:0!important;margin:0!important;white-space:normal!important;text-transform:none!important;color:var(--bema-ink);font:560 14px/1.4 var(--bema-font);text-decoration:none}
+ #header .bema-mega-panel .bema-mega-subrow a:hover {color:var(--bema-primary);text-decoration:underline}
+ #header .bema-mega-feature {display:grid;gap:12px}
+ #header .bema-mega-product,#header .bema-mega-samples {display:block;padding:16px!important;margin:0!important;border:1px solid var(--bema-pet-150);border-radius:20px;background:#fff;color:var(--bema-ink)!important;white-space:normal!important;text-decoration:none!important;text-transform:none!important}
+ #header .bema-mega-product:hover {border-color:var(--bema-pet-300);box-shadow:var(--bema-shadow-sm)}
+ #header .bema-mega-product img {display:block;width:100%;height:160px;object-fit:contain;mix-blend-mode:multiply;background:var(--bema-plate);border-radius:14px;margin:0 0 12px}
+ #header .bema-mega-product strong,#header .bema-mega-samples strong {display:block;font:650 16px/1.3 var(--bema-font);margin:0 0 8px}
+ #header .bema-mega-product .bema-mega-price {font:500 15px/1.4 var(--bema-font-mono)}
+ #header .bema-mega-samples {background:var(--bema-pet-50);padding:20px!important}
+ #header .bema-mega-samples p {font:400 14px/1.4 var(--bema-font);color:var(--bema-pet-600);margin:0 0 12px}
+ #header .bema-mega-samples a {display:inline-block;padding:0!important;margin:0!important;color:var(--bema-ink);font:560 14px/1.4 var(--bema-font);text-decoration:underline;text-underline-offset:3px}
+ #header .bema-mega-bottom {border-top:1px solid var(--bema-pet-150);padding:14px clamp(20px,3vw,40px);max-width:1312px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--bema-pet-600);font:400 14px/1.5 var(--bema-font)}
+ #header .bema-mega-bottom a {padding:0!important;margin:0!important;display:inline;color:var(--bema-ink);font-weight:560;text-decoration:underline;text-underline-offset:3px}
+}
+@media(min-width:992px) and (max-width:1199px){
+ #header .bema-mega-grid {grid-template-columns:minmax(0,2.6fr) minmax(0,6fr) minmax(0,3fr);gap:16px;padding:24px}
+ #header .bema-mega-panel .bema-mega-rail a {font-size:14px;padding-inline:10px!important}
+ #header .bema-mega-subrow {grid-template-columns:1fr}
+ #header .bema-mega-panel .bema-mega-tile {font-size:14px;padding:8px!important}
+ #header .bema-mega-tile-img {width:36px;height:36px;flex-basis:36px}
+}
+@media(max-width:991px){#header .bema-mega-shell {display:none!important}}
