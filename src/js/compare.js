@@ -31,10 +31,52 @@ const crumbs=[...doc.querySelectorAll('.breadcrumbs a[href],#breadcrumbs a[href]
 const category=crumbs.at(-1)||null;
 return {url:url(base),name,image:im?imgurl(im.getAttribute('data-src')||im.getAttribute('src'),base):'',category,rows:[...rows.values()]};}
 async function detail(item){if(cache.has(item.url))return cache.get(item.url);const p=(async()=>{if(document.body.classList.contains('type-detail')&&url(location.href)===item.url)return parse(document,location.href);const res=await fetch(item.url,{credentials:'same-origin'});if(!res.ok||url(res.url)!==item.url)throw Error('Product unavailable');return parse(new DOMParser().parseFromString(await res.text(),'text/html'),res.url);})();cache.set(item.url,p);try{return await p;}catch(e){cache.delete(item.url);throw e;}}
-async function toggle(item){if(busy)return;if(items.some(x=>x.url===item.url)){items=items.filter(x=>x.url!==item.url);save();return;}if(items.length>=MAX){toast('Porovnat lze nejvýše 4 produkty.');return;}busy=true;try{const p=await detail(item);if(!p.category){toast('U produktu se nepodařilo ověřit podkategorii.');return;}const selected={url:item.url,name:p.name||item.name,image:p.image||item.image,category:p.category};if(items.length&&items[0].category?.url!==selected.category.url){toast('Porovnávat lze produkty ze stejné podkategorie.',selected);return;}items.push(selected);save();}catch{toast('Produkt se nepodařilo načíst. Zkuste to znovu.');}finally{busy=false;}}
+function listingCategory(){
+ if(!document.body.classList.contains('type-category'))return null;
+ const pathname=url(location.href);if(!pathname)return null;
+ const name=norm(document.querySelector('#content .category-top h1,#content h1,main h1')?.textContent);
+ return {url:pathname,name:name||'Kategorie'};
+}
+function catalogGroup(category){
+ if(!category?.url)return null;
+ const key=url(category.url);if(!key)return null;
+ const pathname=new URL(key).pathname.replace(/\/$/,'');
+ const groups=[
+ ['/lahve','/pet-lahve','/lahve-hdpe-pp','/lahvicky-do-100-ml','/lahve-dle-objemu','/sklenene-lahvicky-a-kapatka'],
+ ['/plastove-dozy--kelimky','/dozy-pet-na-potraviny--drogerii--farmacii--rybarstvi-typ-23','/dozy-pet-na-potraviny--drogerii--farmacii--rybarstvi-typ-27','/dozy-pet-na-potraviny-a-drogerii-typ-35','/dozy-hdpe','/dozy-pp-na-kosmetiku-typ-26','/salatove-kelimky-gastroobaly'],
+ ['/kanystry-a-kbeliky-2l-25l','/kanystry-hdpe','/kanystry-pet'],
+ ['/kbeliky'],
+ ['/uzavery--pumpy-a-prislusenstvi','/sroubovaci-uzavery','/davkovaci-uzavery','/uzavery-na-dozy','/specialni-uzavery'],
+ ['/pumpicky-rozprasovace-davkovace','/pumpicky--pumpy','/rozprasovace-a-mini-rozprasovace','/davkovac-airless'],
+ ['/prislusenstvi','/plastove-odmerky'],['/prepravni-obaly-a-palety','/papirove-prolozky-a-vika'],['/ostatni','/preformy']
+ ];
+ const direct=groups.find(g=>g.includes(pathname));return direct?direct[0]:null;
+}
+function sameCategory(a,b){
+ const ac=a.category,bc=b.category;
+ if(!ac?.url||!bc?.url)return true;
+ if(url(ac.url)?.replace(/\/$/,'')===url(bc.url)?.replace(/\/$/,''))return true;
+ const ag=catalogGroup(ac),bg=catalogGroup(bc);
+ // A known different product group is a real conflict; unknown breadcrumbs are not.
+ return !ag||!bg||ag===bg;
+}
+function toggle(item){
+ if(items.some(x=>x.url===item.url)){items=items.filter(x=>x.url!==item.url);save();return;}
+ if(items.length>=MAX){toast('Porovnat lze nejvýše 4 produkty.');return;}
+ const selected={url:item.url,name:item.name,image:item.image,category:item.category||listingCategory()||null};
+ if(items.some(x=>!sameCategory(x,selected))){toast('Porovnávat lze produkty ze stejné skupiny sortimentu.',selected);return;}
+ // Selection must not depend on a network request or the detail breadcrumb.
+ items.push(selected);save();
+ detail(item).then(p=>{
+  const current=items.find(x=>x===selected);if(!current)return;
+  current.name=p.name||current.name;current.image=p.image||current.image;
+  if(!current.category)current.category=p.category;
+  save();
+ }).catch(()=>{});
+}
 function remove(u){items=items.filter(x=>x.url!==u);save();}
 function compareButton(item){const b=btn('',()=>toggle(item),'bema-cmp-toggle');b.dataset.bemaCmpUrl=item.url;b.title='Porovnat';b.setAttribute('aria-label','Porovnat '+item.name);b.append(icon('scale'),make('span','','Porovnat'));return b;}
-function enhance(){for(const p of document.querySelectorAll('.products .product .p,[id^="products-"] .product .p')){if(p.querySelector('.bema-cmp-toggle'))continue;const a=p.querySelector('.name[href]'),im=p.querySelector('.image img');const u=a&&url(a.getAttribute('href'));if(!u)continue;const item={url:u,name:norm(a.textContent),image:im?imgurl(im.getAttribute('data-src')||im.getAttribute('src')):''};const b=compareButton(item);b.classList.add('bema-cmp-card-toggle');p.append(b);}
+function enhance(){for(const p of document.querySelectorAll('.products .product .p,[id^="products-"] .product .p')){if(p.querySelector('.bema-cmp-toggle'))continue;const a=p.querySelector('.name[href]'),im=p.querySelector('.image img');const u=a&&url(a.getAttribute('href'));if(!u)continue;const item={url:u,name:norm(a.textContent),image:im?imgurl(im.getAttribute('data-src')||im.getAttribute('src')):'',category:listingCategory()};const b=compareButton(item);b.classList.add('bema-cmp-card-toggle');p.append(b);}
 if(document.body.classList.contains('type-detail')){const box=document.querySelector('.p-info-wrapper'),h=box?.querySelector('h1')||document.querySelector('#content h1');if(box&&h&&!box.querySelector('.bema-cmp-toggle')){const b=compareButton({url:url(location.href),name:norm(h.textContent),image:''});b.classList.add('bema-cmp-detail-toggle');const tools=box.querySelector('.p-tools,.add-to-cart');if(tools)tools.after(b);else box.append(b);}}
 header();syncButtons();}
 function header(){const h=document.querySelector('#header'),nav=h?.querySelector('.navigation-buttons');if(!nav)return;const cart=nav.querySelector('.cart-count');if(cart&&!cart.querySelector('.bema-header-bag')){const i=icon('bag');i.classList.add('bema-header-bag');cart.prepend(i);cart.classList.add('bema-header-icon');cart.setAttribute('aria-label','Nákupní košík');}
@@ -60,7 +102,7 @@ if(snapshot.length<MAX){const cell=make('th');cell.scope='col';const add=link(sn
 const keys=new Map();for(const p of models)for(const row of p.rows)if(!keys.has(fold(row.label)))keys.set(fold(row.label),row.label);
 const groups=['Tvar a rozměry','Balení a doprava','Ceny','Dostupnost','Další technické a filtrační parametry'];const groupNodes=[];let equal=0;
 for(const g of groups){const body=make('tbody'),heading=make('tr','bema-cmp-group'),th=make('th','',g);th.colSpan=tr.children.length;heading.append(th);body.append(heading);const rows=[];for(const [key,name] of keys){if(group(name)!==g)continue;const values=models.map(p=>p.rows.find(r=>fold(r.label)===key)?.value||'');const differs=new Set(values.map(fold)).size>1||models.some(p=>p.error);const row=make('tr',differs?'bema-cmp-different':'bema-cmp-equal'),nameCell=make('th','',name);nameCell.scope='row';row.append(nameCell);for(const v of values)row.append(make('td','',v||'—'));if(snapshot.length<MAX)row.append(make('td'));body.append(row);rows.push({row,differs});if(!differs)equal++;}if(rows.length){table.append(body);groupNodes.push({body,rows});}}
-scroller.append(table);wrap.append(scroller,make('p','bema-cmp-foot','Porovnat lze až 4 produkty ze stejné podkategorie. Pomlčka znamená, že údaj není vyplněn nebo dostupný.'));
+scroller.append(table);wrap.append(scroller,make('p','bema-cmp-foot','Porovnat lze až 4 produkty. Pomlčka znamená, že údaj není vyplněn nebo dostupný.'));
 const apply=()=>{for(const {body,rows} of groupNodes){for(const x of rows)x.row.hidden=onlyDiff&&snapshot.length>1&&!x.differs;body.hidden=rows.every(x=>x.row.hidden);}status.textContent=(models.some(p=>p.error)?'Některé produkty se nepodařilo načíst. ':'')+(!keys.size?'Nejsou dostupné žádné parametry.':onlyDiff&&snapshot.length>1?'Skryté shodné řádky: '+equal+'.':'');};check.addEventListener('change',()=>{onlyDiff=check.checked;apply();});apply();}
 function init(){enhance();sync();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
