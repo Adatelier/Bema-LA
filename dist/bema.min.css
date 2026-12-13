@@ -373,3 +373,15 @@ body.in-index .bema-bestseller-controls button {flex:none;}
 }
 @media(min-width:992px) and (max-width:1199px){#header .bema-mega-tiles {grid-template-columns:repeat(min(2,var(--bema-mega-cols,3)),minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#header .bema-mega-sector-tile img {transition:none!important}}
+
+/* Mega v3.1 — independent hover state; native Classic exp no longer required */
+@media(min-width:992px){
+ #header:has(.bema-mega-native.bema-mega-open) {position:relative;z-index:1000;overflow:visible!important}
+ #header .navigation-wrapper:has(.bema-mega-native.bema-mega-open) {position:relative;overflow:visible!important;isolation:isolate}
+ #header #navigation:has(.bema-mega-open),#header #navigation .navigation-in:has(.bema-mega-open),#header #navigation .menu-level-1:has(> .bema-mega-open) {overflow:visible!important;position:static!important}
+ #header #navigation .navigation-in > .menu-level-1 > li.bema-mega-native {position:static!important}
+ #header #navigation .navigation-in > .menu-level-1 > li.bema-mega-native > .menu-level-2.bema-mega-panel {display:none!important;position:absolute!important;top:100%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(100vw,1440px)!important;max-width:100vw!important}
+ #header #navigation .navigation-in > .menu-level-1 > li.bema-mega-native.bema-mega-open > .menu-level-2.bema-mega-panel {display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:30!important}
+ #header #navigation .navigation-in > .menu-level-1 > li.bema-mega-native.bema-mega-open > a {box-shadow:inset 0 -3px var(--bema-primary);color:var(--bema-header-fg)}
+ #header .navigation-wrapper:has(.bema-mega-native.bema-mega-open)::after {content:"";position:absolute;top:100%;left:50%;width:100vw;height:100dvh;transform:translateX(-50%);background:rgb(13 16 20 / 40%);backdrop-filter:blur(2px);pointer-events:none;z-index:19}
+}
